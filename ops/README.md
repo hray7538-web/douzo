@@ -49,6 +49,6 @@
 |---|---|
 | `WHY.md` | 🔴 **비어 있다. 오너가 쓴다.** AI가 초안 잡지 않는다 (~/AGENTS.md 규칙) |
 | `INTAKE.md` | 요청 하나를 처리하는 절차 |
-| `ledger/requests.md` | 요청 대장 |
-| `ledger/guests.md` | 손님 기록 |
-| `ledger/shops.md` | 가게 기록 |
+| `~/창구-자료/안쪽/ledger/requests.md` | 요청 대장 |
+| `~/창구-자료/안쪽/ledger/guests.md` | 손님 기록 |
+| `~/창구-자료/안쪽/ledger/shops.md` | 가게 기록 |

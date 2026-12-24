@@ -5,10 +5,14 @@ build.py 가 docs/ 를 지우고 다시 만든 뒤에 이 파일을 돌린다.
 
   python3 build.py && python3 ops_build.py
 
-만드는 것
+12/24: 공개 저장소와 yoyoi.jp 에는 손님 카드 껍데기(/ops/card/)만 나간다.
+나머지 화면과 자료는 저장소 밖 ~/창구-자료/안쪽/ 에 두고, 창구 문(ch/문.py)이 열쇠 뒤에서 <열쇠>/in/ 으로 보여 준다.
+손님 이름과 예약이 깃 역사에 남으면 지울 수 없기 때문이다.
+
+만드는 것 (card 만 docs/ 에, 나머지는 안쪽/ 에)
   /ops/denwa/   어르신용 「오늘 걸 전화」 — 전화·대본·결과 세 버튼
   /ops/jobs.json  그 화면이 읽는 오늘 걸 전화 목록 (우리가 채운다)
-  /ops/card/    손님이 가게 앞에서 보여주는 확정 카드 (?d=… 로 내용을 담아 보냄)
+  /ops/card/    손님이 가게 앞에서 보여주는 확정 카드 (#shop=…&when=… 로 내용을 담아 보냄. # 뒤는 서버로 가지 않는다)
   /ops/         안쪽 화면 목록
 
 전부 robots 로 막고 noindex 를 단다. 검색에는 안 나온다.
@@ -17,7 +21,8 @@ import os, json, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT  = os.path.join(HERE, "docs")
-OPS  = os.path.join(OUT, "ops")
+PUB  = os.path.join(OUT, "ops")                      # 밖: 손님 카드만
+OPS  = os.path.join(os.path.expanduser(os.environ.get("YOYOI_CH_DATA", "~/창구-자료")), "안쪽")   # 안: 화면과 자료
 SITE = "https://yoyoi.jp"
 TODAY = datetime.date.today().isoformat()
 
@@ -160,7 +165,7 @@ def denwa_page():
 CARD_JS = r"""
 function gp(){
   try{
-    var q=location.search.replace(/^\?/,''),o={};
+    var q=(location.hash.length>1?location.hash:location.search).replace(/^[#?]/,''),o={};
     q.split('&').forEach(function(kv){ if(!kv)return; var p=kv.split('='); o[p[0]]=decodeURIComponent((p[1]||'').replace(/\+/g,' ')); });
     if(o.d){ return JSON.parse(decodeURIComponent(escape(atob(o.d.replace(/-/g,'+').replace(/_/g,'/'))))); }
     return o;
@@ -212,10 +217,10 @@ def index_page():
 <p class="day">손님에게 보이지 않는 곳입니다. 검색에도 안 나옵니다.</p>
 <div class="card">
   <div class="shop"><a href="denwa/">오늘 걸 전화</a></div>
-  <div class="who">어르신 직원이 보는 화면. <code>ops/jobs.json</code> 을 채우면 여기에 카드가 생깁니다.</div>
+  <div class="who">어르신 직원이 보는 화면. <code>창구-자료/안쪽/jobs.json</code> 을 채우면 여기에 카드가 생깁니다.</div>
 </div>
 <div class="card">
-  <div class="shop"><a href="card/?shop=%E4%BE%8B%E3%81%AE%E5%BA%97&amp;when=9/19 19:00&amp;people=2&amp;guest=HA&amp;tel=075-000-0000">예약 카드 (예시)</a></div>
+  <div class="shop"><a href="https://yoyoi.jp/ops/card/#shop=%E4%BE%8B%E3%81%AE%E5%BA%97&amp;when=9/19 19:00&amp;people=2&amp;guest=HA&amp;tel=075-000-0000">예약 카드 (예시)</a></div>
   <div class="who">손님이 가게 앞에서 보여주는 화면. 주소에 내용을 담아 보냅니다.</div>
 </div>
 <div class="card">
@@ -396,31 +401,28 @@ SAMPLE = {
   ]
 }
 
+os.makedirs(OPS, exist_ok=True); os.chmod(OPS, 0o700)
 os.makedirs(os.path.join(OPS,"denwa"), exist_ok=True)
-os.makedirs(os.path.join(OPS,"card"), exist_ok=True)
+os.makedirs(os.path.join(PUB,"card"), exist_ok=True)
 open(os.path.join(OPS,"denwa","index.html"),"w",encoding="utf-8").write(denwa_page())
-open(os.path.join(OPS,"card","index.html"),"w",encoding="utf-8").write(card_page())
+open(os.path.join(PUB,"card","index.html"),"w",encoding="utf-8").write(card_page())
 open(os.path.join(OPS,"index.html"),"w",encoding="utf-8").write(index_page())
 os.makedirs(os.path.join(OPS,"daejang"), exist_ok=True)
 os.makedirs(os.path.join(OPS,"numbers"), exist_ok=True)
 open(os.path.join(OPS,"daejang","index.html"),"w",encoding="utf-8").write(daejang_page())
 open(os.path.join(OPS,"numbers","index.html"),"w",encoding="utf-8").write(numbers_page())
 for nm, dflt in (("bookings.json",BOOKINGS), ("shops.json",SHOPS)):
-    sp = os.path.join(HERE,"ops",nm)
+    sp = os.path.join(OPS,nm)
     if not os.path.exists(sp):
-        os.makedirs(os.path.join(HERE,"ops"), exist_ok=True)
         open(sp,"w",encoding="utf-8").write(json.dumps(dflt, ensure_ascii=False, indent=1))
-    open(os.path.join(OPS,nm),"w",encoding="utf-8").write(open(sp,encoding="utf-8").read())
 
 # jobs.json 은 있으면 덮어쓰지 않는다 (우리가 채우는 파일)
-src = os.path.join(HERE,"ops","jobs.json")
+src = os.path.join(OPS,"jobs.json")
 if os.path.exists(src):
     data = open(src,encoding="utf-8").read()
 else:
-    os.makedirs(os.path.join(HERE,"ops"), exist_ok=True)
     data = json.dumps(SAMPLE, ensure_ascii=False, indent=1)
     open(src,"w",encoding="utf-8").write(data)
-open(os.path.join(OPS,"jobs.json"),"w",encoding="utf-8").write(data)
 
 # robots: 안쪽 화면은 막는다
 rp = os.path.join(OUT,"robots.txt")
@@ -429,4 +431,4 @@ if "/ops/" not in r:
     r = r.replace("Allow: /\n", "Allow: /\nDisallow: /ops/\n")
     open(rp,"w",encoding="utf-8").write(r)
 
-print("안쪽 화면 생성: /ops/ , /ops/denwa/ , /ops/card/ · jobs.json %d건" % len(json.loads(data).get("jobs",[])))
+print("밖: /ops/card/ 만 · 안: %s · jobs.json %d건" % (OPS, len(json.loads(data).get("jobs",[]))))
