@@ -1531,3 +1531,7 @@ open(os.path.join(OUT,"robots.txt"),"w",encoding="utf-8").write("User-agent: *\n
 open(os.path.join(OUT,".nojekyll"),"w").write("")
 open(os.path.join(OUT,"CNAME"),"w").write("yoyoi.jp\n")
 print("생성 완료: %d 페이지 (언어 %d × 업종 %d + 홈)" % (len(urls)+1, len(LANGS), len(CATS)))
+
+# 글 칸 밑의 한 줄(AI가 먼저 답한다 · 글이 어디로 가나) — ailine.py
+import ailine
+ailine.main(OUT)

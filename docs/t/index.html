@@ -99,12 +99,14 @@ button:disabled{opacity:.55;cursor:default}
 <button class="p" id="m" type="button"></button>
 <button class="s" id="c" type="button"></button>
 </div>
+<p class="note ai" id="ai"></p>
 <p class="err" id="err"></p>
 <p class="note" id="contact"></p>
 </div>
 <a class="back" id="home" href="/"></a>
 </div></main>
 <script>(function(){
+var AI={"ko": "먼저 AI(Claude)가 답합니다. 쓰신 글은 서울에 있는 서버에 남고, AI가 답할 때 미국 회사 Anthropic으로 전해집니다. 저희 쪽 사람도 읽을 수 있습니다. 여권 번호와 카드 번호는 쓰지 마세요.", "ja": "最初にお返事するのはAI（Claude）です。書いた文章はソウルにあるサーバーに残り、AIがお返事するときに米国の会社Anthropicへ送られます。スタッフが読むこともあります。パスポート番号やカード番号は書かないでください。", "en": "An AI (Claude) answers first. What you write is kept on a server in Seoul and, when the AI answers, is sent to Anthropic, a company in the United States. Someone on our team may also read it. Please do not write passport or card numbers.", "zh-hant": "最先回覆您的是 AI（Claude）。您寫的內容會保存在首爾的伺服器上，AI 回覆時會傳送給美國公司 Anthropic。我們的人員也可能閱讀。請不要寫護照號碼或信用卡等卡號。", "zh-hans": "最先回复您的是 AI（Claude）。您写的内容会保存在首尔的服务器上，AI 回复时会发送给美国公司 Anthropic。我们的人员也可能阅读。请不要写护照号码或信用卡等卡号。", "th": "AI (Claude) จะเป็นผู้ตอบก่อน ข้อความที่คุณเขียนจะเก็บไว้บนเซิร์ฟเวอร์ในกรุงโซล และเมื่อ AI ตอบ ข้อความจะถูกส่งไปยัง Anthropic บริษัทในสหรัฐอเมริกา เจ้าหน้าที่ของเราอาจอ่านข้อความด้วย กรุณาอย่าเขียนหมายเลขหนังสือเดินทางหรือหมายเลขบัตรเครดิต/เดบิต"};
 var T={"en": {"h": "Your reply will appear here.", "keep": "Keep this page. You can come back to it any time, and write more here.", "got": "We have your message and are reading it. You will hear from us within a day.", "contact": "If you want us to reach you somewhere else too (email, LINE, WhatsApp…), just write it here.", "ph": "Write more here", "send": "Send", "copy": "Copy this address", "copied": "Copied", "me": "You", "none": "We could not find this conversation.", "fail": "Could not send. Please press Send again.", "home": "Start a new request"}, "ja": {"h": "お返事はここに届きます。", "keep": "このページを残しておいてください。いつでも戻れて、続きをここに書けます。", "got": "受け取りました。いま読んでいます。1日以内にお返事します。", "contact": "ほかの連絡先（メール、LINE など）にも知らせてほしい場合は、それもここに書いてください。", "ph": "続きをここに書いてください", "send": "送る", "copy": "このアドレスをコピー", "copied": "コピーしました", "me": "あなた", "none": "この会話が見つかりませんでした。", "fail": "送れませんでした。もう一度「送る」を押してください。", "home": "新しく依頼する"}, "ko": {"h": "답은 여기로 옵니다.", "keep": "이 페이지를 간직해 주세요. 언제든 돌아올 수 있고, 여기에 이어서 쓰시면 됩니다.", "got": "받았습니다. 지금 읽고 있습니다. 하루 안에 답드립니다.", "contact": "다른 곳(메일, LINE, 카카오톡 등)으로도 알려드리길 원하시면 그것도 여기에 그냥 적어 주세요.", "ph": "이어서 쓰세요", "send": "보내기", "copy": "이 주소 복사", "copied": "복사했습니다", "me": "나", "none": "이 대화를 찾지 못했습니다.", "fail": "보내지 못했습니다. 보내기를 다시 눌러 주세요.", "home": "새로 부탁하기"}, "zh-hant": {"h": "回覆會出現在這裡。", "keep": "請保留這個頁面。您隨時可以回來，並在這裡繼續寫。", "got": "已收到，我們正在閱讀。一天內回覆您。", "contact": "如果希望我們也透過其他方式（電子郵件、LINE 等）通知您，直接寫在這裡就可以。", "ph": "請在這裡繼續寫", "send": "送出", "copy": "複製這個網址", "copied": "已複製", "me": "您", "none": "找不到這段對話。", "fail": "沒有送出。請再按一次「送出」。", "home": "提出新的請求"}, "zh-hans": {"h": "回复会出现在这里。", "keep": "请保留这个页面。您随时可以回来，并在这里继续写。", "got": "已收到，我们正在阅读。一天内回复您。", "contact": "如果希望我们也通过其他方式（邮箱、微信、LINE 等）通知您，直接写在这里就可以。", "ph": "请在这里继续写", "send": "发送", "copy": "复制这个网址", "copied": "已复制", "me": "您", "none": "找不到这段对话。", "fail": "没有发送成功。请再按一次“发送”。", "home": "提出新的请求"}, "th": {"h": "คำตอบจะมาที่หน้านี้", "keep": "กรุณาเก็บหน้านี้ไว้ คุณกลับมาได้ทุกเมื่อ และเขียนต่อที่นี่ได้เลย", "got": "เราได้รับข้อความแล้วและกำลังอ่านอยู่ จะตอบกลับภายในหนึ่งวัน", "contact": "หากต้องการให้เราแจ้งทางช่องทางอื่นด้วย (อีเมล, LINE ฯลฯ) เขียนไว้ที่นี่ได้เลย", "ph": "เขียนต่อที่นี่", "send": "ส่ง", "copy": "คัดลอกที่อยู่หน้านี้", "copied": "คัดลอกแล้ว", "me": "คุณ", "none": "ไม่พบการสนทนานี้", "fail": "ส่งไม่สำเร็จ กรุณากด “ส่ง” อีกครั้ง", "home": "เริ่มคำขอใหม่"}},CH='https://ch.43-200-65-88.sslip.io',$=function(i){return document.getElementById(i)};
 var id=(location.hash||'').slice(1);
 if(!id){try{id=localStorage.getItem('yoyoi_t')||''}catch(e){}; if(id)history.replaceState(null,'','#'+id);}
@@ -115,6 +117,7 @@ function pick(l){l=(l||'').toLowerCase();
 function words(l){lang=pick(l);L=T[lang];document.documentElement.lang=lang;
   $('h').textContent=L.h;$('keep').textContent=L.keep;$('q').placeholder=L.ph;$('m').textContent=L.send;
   $('c').textContent=L.copy;$('c').setAttribute('data-done',L.copied);$('contact').textContent=L.contact;
+  $('ai').textContent=AI[lang];
   $('home').textContent=L.home;$('home').href='/'+lang+'/';}
 function when(a){try{return new Date(a).toLocaleString(lang,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
 function draw(d){
