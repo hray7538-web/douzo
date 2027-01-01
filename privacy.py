@@ -14,7 +14,7 @@ PAGE = {
         ("지금 하는 일", [
             "지금은 준비 중입니다. 예약을 잡지 않고 가게에 연락하지도 않습니다. 그래서 쓰신 글을 가게에 넘기지 않습니다.",
             "글을 보내시면 AI가 먼저 답합니다. Anthropic의 Claude를 씁니다. AI는 틀릴 수 있습니다.",
-            "저희 쪽 사람과 저희가 일에 쓰는 AI도 같은 대화를 읽을 수 있습니다."]),
+            "저희 쪽 사람과 저희가 일에 쓰는 AI도 같은 대화를 읽을 수 있습니다. 이 AI가 읽을 때도 글이 그 AI를 만든 회사로 전해집니다."]),
         ("무엇이 남나", [
             "쓰신 글, 쓴 시각, 페이지의 언어, 글을 쓰신 페이지가 남습니다. 이름과 연락처는 직접 쓰셨을 때만 남습니다.",
             "AI가 대화 화면에 보이지 않는 메모를 남기기도 합니다. 원하시는 조건을 정리한 것과, 사람이 봐야 할 까닭(돈 이야기, 지워 달라는 부탁, 힘들어 보이는 분 등)입니다.",
@@ -23,8 +23,8 @@ PAGE = {
             "여권 번호와 카드 번호는 쓰지 마세요. 필요하지 않습니다."]),
         ("어디로 가나", [
             "글은 한국 서울에 있는 서버에 둡니다. Amazon Web Services에서 빌려 쓰는 서버입니다.",
-            "AI가 답할 때 그 대화 전체를 미국 회사 Anthropic에 보냅니다. Anthropic이 얼마나 보관하는지는 저희가 아직 확인하지 못했습니다.",
-            "글이 창구에 닿지 않으면 메일 앱이 열립니다. 메일을 보내시면 저희 Gmail로 오고, 저희 서버에도 복사되며, AI가 읽을 수 있습니다.",
+            "AI가 답할 때 그 대화 전체를 미국 회사 Anthropic에 보냅니다. Anthropic은 보통 30일 안에 지운다고 밝히고 있습니다. 규정 위반을 살피거나 법으로 필요한 때, 일부 모델에서는 더 오래 둘 수 있다고 합니다.",
+            "글이 창구에 닿지 않거나 채용 페이지에서 응모하시면 메일 앱이 열립니다. 메일을 보내시면 저희 Gmail로 오고, 저희 서버에도 복사되며, AI가 읽을 수 있습니다.",
             "이 사이트의 페이지는 GitHub가 내보냅니다. GitHub도 방문한 분의 IP 주소를 기록합니다.",
             "쓰신 글을 팔거나 광고에 쓰지 않습니다."]),
         ("얼마나 두나", [
@@ -34,7 +34,7 @@ PAGE = {
         ("대화 주소는 열쇠입니다", [
             "로그인이 없습니다. 대화 주소를 아는 사람은 누구나 그 대화를 읽고 이어 쓸 수 있습니다. 믿는 사람에게만 알려 주세요."]),
         ("지우고 싶거나 물어보고 싶으시면", [
-            "그 대화에 「지워 주세요」라고 쓰시거나 물어보실 것을 써 주세요. 지워 달라는 말과 AI가 답하지 못하는 것은 AI가 저희에게 전합니다.",
+            "그 대화에 「지워 주세요」라고 쓰시거나 물어보실 것을 써 주세요. 지워 달라는 말과 AI가 답하지 못하는 것은 AI가 저희에게 전합니다. 메일로 보내신 분은 같은 주소로 메일을 보내 주세요.",
             "지우는 단추는 아직 없고 AI도 지울 수 없습니다. 사람이 손으로 지워야 하며, 언제까지 지운다고는 아직 약속드리지 못합니다.",
             "대화를 지워도 접속 기록과 그 요약, 메일, 이미 Anthropic에 보낸 내용은 함께 지워지지 않습니다. 서버를 통째로 떠 둔 사본이 있으면 거기에도 남을 수 있습니다."]),
     ]),
@@ -44,7 +44,7 @@ PAGE = {
         ("いましていること", [
             "ただいま準備中です。予約はお取りせず、お店への連絡もしていません。そのため、書いた内容をお店に渡すことはありません。",
             "文章を送ると、まずAIがお返事します。AnthropicのClaudeを使っています。AIは間違えることがあります。",
-            "私たちのスタッフと、私たちが仕事に使っているAIも、同じ会話を読むことがあります。"]),
+            "私たちの側の人と、私たちが仕事に使っているAIも、同じ会話を読むことがあります。このAIが読むときも、内容はそのAIの提供会社に送られます。"]),
         ("何が残るか", [
             "書いた文章、書いた日時、ページの言語、書いたページが残ります。お名前や連絡先は、ご自分で書いた場合だけ残ります。",
             "AIが、会話の画面には表示されないメモを残すこともあります。ご希望の条件のまとめと、人が確認したほうがよい理由（お金の話、削除のご依頼、つらそうに見える方など）です。",
@@ -53,8 +53,8 @@ PAGE = {
             "パスポート番号やカード番号は書かないでください。必要ありません。"]),
         ("どこへ送られるか", [
             "文章は韓国・ソウルにあるサーバーに置きます。Amazon Web Servicesから借りているサーバーです。",
-            "AIがお返事するとき、その会話の全文を米国の会社Anthropicに送ります。Anthropicがどのくらい保管するかは、まだ確認できていません。",
-            "文章が窓口に届かないときは、メールアプリが開きます。メールを送ると私たちのGmailに届き、私たちのサーバーにもコピーされ、AIが読むことがあります。",
+            "AIがお返事するとき、その会話の全文を米国の会社Anthropicに送ります。Anthropicは、通常30日以内に削除すると説明しています。規約違反の確認や法令上必要な場合、また一部のモデルでは、より長く保管されることがあるそうです。",
+            "文章が窓口に届かないときや、採用ページから応募するときは、メールアプリが開きます。メールを送ると私たちのGmailに届き、私たちのサーバーにもコピーされ、AIが読むことがあります。",
             "このサイトのページはGitHubから配信しています。GitHubも訪れた方のIPアドレスを記録します。",
             "書いた内容を売ったり、広告に使ったりしません。"]),
         ("どのくらい残すか", [
@@ -64,7 +64,7 @@ PAGE = {
         ("会話のアドレスは鍵です", [
             "ログインはありません。会話のアドレスを知っている人はだれでも、その会話を読み、続きを書けます。信頼できる人にだけ教えてください。"]),
         ("消したいとき、たずねたいとき", [
-            "その会話に「消してください」と書くか、ご質問を書いてください。削除のご依頼と、AIが答えられないことは、AIが私たちに伝えます。",
+            "その会話に「消してください」と書くか、ご質問を書いてください。削除のご依頼と、AIが答えられないことは、AIが私たちに伝えます。メールで送った方は、同じ宛先にメールでお知らせください。",
             "削除ボタンはまだなく、AIにも消せません。人が手で消す必要があり、いつまでに消すとは、まだお約束できません。",
             "会話を消しても、接続記録とそのまとめ、メール、すでにAnthropicに送った内容は一緒には消えません。サーバー全体の控えがある場合は、そこにも残ることがあります。"]),
     ]),
@@ -74,7 +74,7 @@ PAGE = {
         ("What we do now", [
             "We are still getting ready. We do not make bookings or contact shops yet, so we do not pass what you write to any shop.",
             "When you send a message, an AI answers first. We use Claude, made by Anthropic. The AI can be wrong.",
-            "People on our team, and the AI tools we work with, may also read the same conversation."]),
+            "People on our team, and the AI tools we work with, may also read the same conversation. When those tools read it, the text is also sent to the company that provides them."]),
         ("What is kept", [
             "We keep what you wrote, when you wrote it, the page language, and the page you wrote from. We have your name or contact details only if you write them.",
             "The AI may also save notes that are not shown in the conversation: a summary of what you want, and the reason a person should look at it (for example money, a request to delete, or someone who seems distressed).",
@@ -83,8 +83,8 @@ PAGE = {
             "Please do not write passport or card numbers. We do not need them."]),
         ("Where it goes", [
             "Your messages are kept on a server in Seoul, Korea, which we rent from Amazon Web Services.",
-            "When the AI answers, the whole conversation is sent to Anthropic, a company in the United States. We have not yet confirmed how long Anthropic keeps it.",
-            "If your message cannot reach us, your email app opens instead. If you send that email, it comes to our Gmail, is copied to our server, and may be read by an AI.",
+            "When the AI answers, the whole conversation is sent to Anthropic, a company in the United States. Anthropic says it normally deletes this within 30 days. It says it may keep it longer to check for misuse, where the law requires it, or for some models.",
+            "If your message cannot reach us, or if you apply for a job, your email app opens. If you send that email, it comes to our Gmail, is copied to our server, and may be read by an AI.",
             "The pages of this site are served by GitHub, which also records visitors’ IP addresses.",
             "We do not sell what you write or use it for advertising."]),
         ("How long we keep it", [
@@ -94,7 +94,7 @@ PAGE = {
         ("The conversation address is a key", [
             "There is no login. Anyone who has the address of your conversation can read it and write in it. Share it only with people you trust."]),
         ("If you want it deleted, or have a question", [
-            "Write “please delete this”, or your question, in the conversation. The AI passes on to us requests to delete and anything it cannot answer.",
+            "Write “please delete this”, or your question, in the conversation. The AI passes on to us requests to delete and anything it cannot answer. If you wrote by email, please email the same address.",
             "There is no delete button yet and the AI cannot delete it. A person has to do it by hand, and we cannot yet promise by when.",
             "Deleting a conversation does not remove access records and their summary, emails, or anything already sent to Anthropic. If a copy of the whole server exists, it may remain there too."]),
     ]),
