@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy — ヨヨイ Yoyoi</title>
+<meta name="description" content="How we handle what you write">
+<link rel="canonical" href="https://yoyoi.jp/en/privacy/">
+<link rel="alternate" hreflang="en" href="https://yoyoi.jp/en/privacy/">
+<link rel="alternate" hreflang="ja" href="https://yoyoi.jp/ja/privacy/">
+<link rel="alternate" hreflang="ko" href="https://yoyoi.jp/ko/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://yoyoi.jp/en/privacy/">
+<style>*{box-sizing:border-box}
+.chwrap{margin:.9rem 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chwrap span{color:var(--mut);font-size:.9rem;margin-right:.2rem}
+.chwrap .ch{display:inline-block;padding:9px 16px;border:1.5px solid var(--acc);color:var(--acc);
+ border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem}
+
+:root{--bg:#fbfaf8;--fg:#1a1917;--mut:#6b6862;--line:#e6e2db;--card:#fff;--acc:#b8442e;--accs:#f5ede9}
+:root:not([data-theme=light]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141311;--fg:#f0ede8;--mut:#a29c93;--line:#2b2926;--card:#1c1a18;--acc:#e5714f;--accs:#2a1f1b}}
+:root[data-theme=dark]{--bg:#141311;--fg:#f0ede8;--mut:#a29c93;--line:#2b2926;--card:#1c1a18;--acc:#e5714f;--accs:#2a1f1b}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Noto Sans KR","Noto Sans Thai","Segoe UI",sans-serif}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1.25rem}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-weight:700;font-size:1.15rem;letter-spacing:.02em;text-decoration:none;color:var(--fg)}
+.logo span{color:var(--acc)}
+.langs{display:flex;flex-wrap:wrap;gap:.1rem .55rem;font-size:.8rem}
+.langs a{color:var(--mut);text-decoration:none;white-space:nowrap}
+.langs a:hover,.langs a[aria-current]{color:var(--acc)}
+.why-hero{margin:2.4rem 0 .4rem;padding:1.1rem 0 1.2rem;border-top:2px solid var(--acc);border-bottom:1px solid var(--line)}
+.why-hero b{display:block;font-size:clamp(1.3rem,4.5vw,1.75rem);line-height:1.35;letter-spacing:-.01em;margin-bottom:.5rem}
+.why-hero span{color:var(--mut);font-size:.98rem;line-height:1.75}
+h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1.22;margin:2.6rem 0 1rem;letter-spacing:-.01em}
+.sub{font-size:1.06rem;color:var(--mut);margin:0 0 1.6rem;max-width:32rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 2.4rem;padding:0;list-style:none}
+.chips li{font-size:.82rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:2rem;color:var(--mut);background:var(--card)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1.25rem;margin:0 0 2.6rem}
+.box h2{font-size:1.02rem;margin:0 0 .7rem}
+textarea{width:100%;min-height:7.5rem;padding:.8rem;border:1px solid var(--line);border-radius:.55rem;background:var(--bg);color:var(--fg);font:inherit;font-size:.97rem;resize:vertical}
+textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.btns{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.8rem}
+button{font:inherit;font-size:.95rem;padding:.62rem 1.15rem;border-radius:.5rem;border:1px solid var(--acc);cursor:pointer}
+.p{background:var(--acc);color:#fff}
+.s{background:transparent;color:var(--acc)}
+.note{font-size:.83rem;color:var(--mut);margin:.75rem 0 0}
+h2.sec{font-size:1.24rem;margin:2.8rem 0 1.1rem}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0 0 2.6rem}
+ol.steps li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1.15rem}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-size:.85rem;font-weight:700}
+ol.steps b{display:block}
+ol.steps span{color:var(--mut);font-size:.94rem}
+ul.why{padding-left:1.1rem;margin:0 0 2.6rem;color:var(--mut)}
+ul.why li{margin-bottom:.6rem}
+ul.why b{color:var(--fg)}
+.cats{display:grid;gap:.6rem;grid-template-columns:1fr;margin:0 0 2.8rem;padding:0;list-style:none}
+@media(min-width:34rem){.cats{grid-template-columns:1fr 1fr}}
+.cats a{display:block;padding:.85rem 1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);text-decoration:none;color:var(--fg);font-size:.94rem}
+.cats a:hover{border-color:var(--acc)}
+.cats small{display:block;color:var(--mut);font-size:.83rem;margin-top:.15rem}
+footer{border-top:1px solid var(--line);margin-top:1rem;padding:1.6rem 0 3rem;color:var(--mut);font-size:.85rem}
+footer a{color:var(--mut)}
+.back{display:inline-block;margin:2rem 0 0;color:var(--acc);text-decoration:none;font-size:.9rem}
+
+.prose p{margin:0 0 1rem;line-height:1.85}
+.why-big{margin:2.4rem 0;padding:1.6rem 0;border-top:3px solid var(--acc);border-bottom:1px solid #e5e0da}
+.why-big b{display:block;font-size:1.9rem;line-height:1.3;letter-spacing:-.01em}
+.why-big span{display:block;margin-top:.7rem;color:var(--mut);line-height:1.8}
+h1.lead{font-size:2.3rem;line-height:1.25}
+ul.dl{list-style:none;padding:0;margin:0 0 1.6rem}
+ul.dl li{padding:.7rem 0 .7rem 1.1rem;border-bottom:1px solid #eceae6;position:relative}
+ul.dl li:before{content:"";position:absolute;left:0;top:1.25rem;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+a.cta{display:inline-block;padding:.85rem 1.5rem;background:var(--acc);color:#fff;border-radius:999px;text-decoration:none;font-weight:600}
+a.cta:hover{opacity:.88}
+footer a{color:inherit}
+</style>
+<style>ul.dl li{border-color:var(--line)}</style>
+</head>
+<body>
+<header><div class="wrap"><div class="hrow">
+<a class="logo" href="https://yoyoi.jp/en/">ヨヨイ<span>.</span></a>
+<nav class="langs"><a href="https://yoyoi.jp/en/privacy/" aria-current="page">English</a><a href="https://yoyoi.jp/ja/privacy/">日本語</a><a href="https://yoyoi.jp/ko/privacy/">한국어</a></nav>
+</div></div></header>
+<main class="wrap">
+<h1 class="lead">How we handle what you write</h1>
+<h2 class="sec">What we do now</h2>
+<ul class="dl">
+<li>We are still getting ready. We do not make bookings or contact shops yet, so we do not pass what you write to any shop.</li>
+<li>When you send a message, an AI answers first. We use Claude, made by Anthropic. The AI can be wrong.</li>
+<li>People on our team, and the AI tools we work with, may also read the same conversation.</li>
+</ul>
+<h2 class="sec">What is kept</h2>
+<ul class="dl">
+<li>We keep what you wrote, when you wrote it, the page language, and the page you wrote from. We have your name or contact details only if you write them.</li>
+<li>The AI may also save notes that are not shown in the conversation: a summary of what you want, and the reason a person should look at it (for example money, a request to delete, or someone who seems distressed).</li>
+<li>When you send a message or open a conversation, our server keeps an access record: IP address, time, browser type and the conversation address.</li>
+<li>We do not use cookies. We save only the conversation number in this browser, so that you can come back to it.</li>
+<li>Please do not write passport or card numbers. We do not need them.</li>
+</ul>
+<h2 class="sec">Where it goes</h2>
+<ul class="dl">
+<li>Your messages are kept on a server in Seoul, Korea, which we rent from Amazon Web Services.</li>
+<li>When the AI answers, the whole conversation is sent to Anthropic, a company in the United States. We have not yet confirmed how long Anthropic keeps it.</li>
+<li>If your message cannot reach us, your email app opens instead. If you send that email, it comes to our Gmail, is copied to our server, and may be read by an AI.</li>
+<li>The pages of this site are served by GitHub, which also records visitors’ IP addresses.</li>
+<li>We do not sell what you write or use it for advertising.</li>
+</ul>
+<h2 class="sec">How long we keep it</h2>
+<ul class="dl">
+<li>We have not yet decided when conversations and emails are deleted. For now, nothing deletes them automatically.</li>
+<li>Access records are kept for a little over three months at most, and are deleted sooner if many records pile up.</li>
+<li>A daily summary made from the access records (IP address, time, device type) and a desk log (conversation number, time, message length) have no deletion date yet.</li>
+</ul>
+<h2 class="sec">The conversation address is a key</h2>
+<ul class="dl">
+<li>There is no login. Anyone who has the address of your conversation can read it and write in it. Share it only with people you trust.</li>
+</ul>
+<h2 class="sec">If you want it deleted, or have a question</h2>
+<ul class="dl">
+<li>Write “please delete this”, or your question, in the conversation. The AI passes on to us requests to delete and anything it cannot answer.</li>
+<li>There is no delete button yet and the AI cannot delete it. A person has to do it by hand, and we cannot yet promise by when.</li>
+<li>Deleting a conversation does not remove access records and their summary, emails, or anything already sent to Anthropic. If a copy of the whole server exists, it may remain there too.</li>
+</ul>
+<p><a style="color:inherit" href="https://yoyoi.jp/en/about/">Who we are →</a></p>
+<p class="note" style="font-size:.95rem">Checked on January 1, 2027. If something changes, we will update this page.</p>
+</main>
+<footer><div class="wrap">ヨヨイ Yoyoi — Nagoya, Japan · <a href="https://yoyoi.jp/en/about/">About</a> · <a href="https://yoyoi.jp/en/recruit/">Careers</a> · <a style="white-space:nowrap" href="https://yoyoi.jp/en/privacy/">Privacy</a> · <a href="https://yoyoi.jp/en/">English</a></div></footer>
+</body>
+</html>

@@ -1535,3 +1535,7 @@ print("생성 완료: %d 페이지 (언어 %d × 업종 %d + 홈)" % (len(urls)+
 # 글 칸 밑의 한 줄(AI가 먼저 답한다 · 글이 어디로 가나) — ailine.py
 import ailine
 ailine.main(OUT)
+
+# 개인정보 안내 장과 첫 장의 고리 — privacy.py (ailine 뒤에)
+import privacy
+privacy.main(OUT)
